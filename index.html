@@ -131,7 +131,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <article id="en" lang="en" aria-labelledby="en-title">
   <header class="doc-head">
     <h2 id="en-title">Privacy Policy</h2>
-    <p class="dates">Effective date: 19 October 2026 · Last updated: 19 November 2026</p>
+    <p class="dates">Effective date: 19 October 2026 · Last updated: 28 November 2026</p>
   </header>
   <nav class="toc" aria-label="Contents">
     <p class="toc-title">Contents</p>
@@ -162,7 +162,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <ul>
   <li>Verbi has no user accounts. We do not ask for your name, email address or phone number.</li>
   <li>Your recordings, transcripts, summaries, chats, translations and study packs are stored on your device. Verbi has no cloud sync, and we do not keep copies of them on our servers.</li>
-  <li>To turn speech into text, Verbi sends your audio to speech-to-text providers (ElevenLabs and OpenAI), usually through our own server. Summaries, chat, translation, title suggestions and study packs (flashcards and quizzes) send transcript text to OpenAI.</li>
+  <li>To turn speech into text, Verbi sends your audio to third-party AI speech-recognition providers, usually through our own server. Summaries, chat, translation, title suggestions and study packs (flashcards and quizzes) send transcript text to a third-party AI language-model provider.</li>
   <li>The iPhone and iPad app asks for your permission before it sends any audio or transcript to these AI providers, and tells you what is sent and to whom. You can withdraw it at any time in Settings &gt; Privacy &gt; AI processing; nothing is sent to them after that.</li>
   <li>We use Google Firebase for usage analytics and crash reports, and RevenueCat for subscriptions. The iPhone and iPad app also contains Meta&#x27;s Facebook SDK, which sends app events to Meta.</li>
   <li>The Pro and MAX plans include a number of transcription hours per period. To count them, our server keeps a usage counter and any extra-hours balance under your anonymous app user ID: seconds of audio used and hours left, never the audio or the text (3.5).</li>
@@ -174,12 +174,12 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <p><strong>What:</strong> audio you record in Verbi; audio and video files you import or share into Verbi; audio taken from YouTube links you paste (see 3.3); your transcription language, speaker-separation setting and custom vocabulary.</p>
 <p><strong>How:</strong></p>
 <ul>
-  <li>When a recording is transcribed, Verbi uploads the audio file over an encrypted connection to our server (Google Cloud Run, United States). Our server forwards it to ElevenLabs for speech-to-text. If ElevenLabs is unavailable or fails, the audio is sent to OpenAI instead. Long recordings may be sent in parts.</li>
+  <li>When a recording is transcribed, Verbi uploads the audio file over an encrypted connection to our server (Google Cloud Run, United States). Our server forwards it to a third-party AI speech-recognition provider (United States) for speech-to-text. If that provider is unavailable or fails, the audio is sent to a second AI provider instead. Long recordings may be sent in parts.</li>
   <li>When speaker separation is on, short clips (a few seconds each) of up to four voices from the same recording are sent with later parts, so that each speaker keeps the same label throughout the transcript.</li>
-  <li>Live transcription on iPhone and iPad with Verbi Pro, and on Android: your microphone audio is streamed in real time from your device directly to OpenAI.</li>
+  <li>Live transcription on iPhone and iPad with Verbi Pro, and on Android: your microphone audio is streamed in real time from your device directly to a third-party AI speech-recognition provider (United States).</li>
   <li>Live transcription on iPhone and iPad on the free plan uses Apple&#x27;s Speech Recognition. Depending on your device and language, Apple may process this audio on your device or on Apple&#x27;s servers.</li>
   <li>The Android welcome demo uses your phone&#x27;s built-in speech recognition service (usually Google&#x27;s), which may process the audio on its servers.</li>
-  <li>In some situations, for example when our server cannot verify a request, the app may send the request to OpenAI directly from your device instead of through our server.</li>
+  <li>In some situations, for example when our server cannot verify a request, the app may send the request directly from your device to one of these AI providers instead of through our server.</li>
   <li>Our server does not store your audio. It holds an upload only in memory while the request is being processed, and it does not log the content.</li>
   <li>For the Pro and MAX plans, and for extra hours on the free plan, our server measures the length of the audio it receives for transcription, so that the hours can be counted (3.5). Only the length is kept, not the audio.</li>
 </ul>
@@ -187,7 +187,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <p><strong>Legal basis:</strong> performance of our contract with you (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)).</p>
 <h4 id="en-s3-2">3.2 Transcripts and AI features</h4>
 <p><strong>What:</strong> transcript text, including speaker labels and any speaker names you add; the recording&#x27;s title, date and time zone; your custom vocabulary; your questions in the transcript chat, with the earlier messages of that chat; text you translate.</p>
-<p><strong>How:</strong> sent to OpenAI, usually through our server, to:</p>
+<p><strong>How:</strong> sent to a third-party AI language-model provider, usually through our server, to:</p>
 <ul>
   <li>write summaries, automatically after transcription where your plan includes it, or when you ask;</li>
   <li>suggest a title and tags, when automatic naming is on;</li>
@@ -310,17 +310,17 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <ul>
   <li><strong>Google.</strong> Google Cloud (Cloud Run, Cloud Storage, Firestore, Cloud Logging) for our servers, YouTube import, invite records, plan-hour usage records and server logs. Firebase (Analytics, Crashlytics, Remote Config, App Check) and the Google Ads link for analytics, crash reports, feature settings, app integrity and ad measurement. On Android, Google Play for payments, Play Integrity, the install referrer and in-app reviews, and the system speech recognition used in the welcome demo. <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>, <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Google Cloud Privacy Notice</a>, <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy information</a>.</li>
   <li><strong>YouTube (Google).</strong> Our server requests the video you chose; YouTube sees our server, not your device.</li>
-  <li><strong>ElevenLabs.</strong> Speech-to-text. <a href="https://elevenlabs.io/privacy-policy" rel="noopener">Privacy policy</a>.</li>
-  <li><strong>OpenAI.</strong> Speech-to-text, live transcription, summaries, titles, vocabulary correction, chat, translation and study packs (flashcards and quizzes). <a href="https://openai.com/policies/privacy-policy/" rel="noopener">Privacy policy</a>, <a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener">API data controls</a>.</li>
+  <li><strong>AI speech-recognition providers (third parties, United States).</strong> Speech-to-text for transcription, including live transcription and a fallback path if the first provider is unavailable.</li>
+  <li><strong>AI language-model provider (third party, United States).</strong> Summaries, titles, vocabulary correction, chat, translation and study packs (flashcards and quizzes).</li>
   <li><strong>RevenueCat.</strong> Subscription management, invite rewards, and purchase notices that credit, refund or move extra hours. <a href="https://www.revenuecat.com/privacy" rel="noopener">Privacy policy</a>.</li>
   <li><strong>Apple</strong> (iPhone and iPad). Payments, Speech Recognition for the free live preview, App Attest and DeviceCheck, Apple Search Ads attribution. <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a>.</li>
   <li><strong>Meta</strong> (iPhone and iPad). Automatic app events (3.8). <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta Privacy Policy</a>.</li>
   <li><strong>Cloudflare.</strong> Visit statistics for our website (3.12). <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Privacy policy</a>.</li>
 </ul>
-<p><strong>What the AI providers keep.</strong> We do not ask OpenAI or ElevenLabs to store your content for us.</p>
+<p><strong>What the AI providers keep.</strong> We do not ask our AI providers to store your content for us.</p>
 <ul>
-  <li>OpenAI states that data sent to its API is not used to train its models, and that by default it keeps abuse-monitoring logs for up to 30 days; for its file speech-to-text endpoint it lists no abuse-monitoring retention (<a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener">OpenAI: data controls in the API</a>).</li>
-  <li>ElevenLabs keeps data according to its own <a href="https://elevenlabs.io/privacy-policy" rel="noopener">privacy policy</a>.</li>
+  <li>The AI provider that handles live and fallback speech-to-text and the language-model features states that data sent to its API is not used to train its models, and that by default it keeps abuse-monitoring logs for up to 30 days; for its file speech-to-text endpoint it lists no abuse-monitoring retention.</li>
+  <li>The AI speech-recognition provider keeps data according to its own privacy policy.</li>
 </ul>
 <p><strong>The same protection.</strong> Each provider listed above receives only the data its service needs and, under its terms with us, must protect that data with the same or an equal level of protection as this policy describes.</p>
 <p>We may also disclose data when the law requires it, for example to a court or a public authority.</p>
@@ -328,8 +328,8 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <p>Our servers and most of our providers are outside Türkiye and outside the EEA and the UK. When you use Verbi, your data is therefore transferred abroad to these providers:</p>
 <ul>
   <li>Google: United States (our servers and storage are in Google Cloud&#x27;s us-central1 region); Firebase may process data anywhere Google maintains facilities.</li>
-  <li>OpenAI: United States.</li>
-  <li>ElevenLabs: United States; its privacy policy states that personal information is transferred to the United States for storage.</li>
+  <li>AI language-model provider: United States.</li>
+  <li>AI speech-recognition provider: United States; its privacy policy states that personal information is transferred to the United States for storage.</li>
   <li>RevenueCat: United States.</li>
   <li>Apple and Meta: the United States and other countries where they operate.</li>
   <li>Cloudflare: the United States and the countries of its global network.</li>
@@ -345,7 +345,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
   <li>Plan-hour usage counter and extra-hours balance: until you ask us to delete them (section 9). The usage figure of a period is overwritten when the next period starts.</li>
   <li>Google Analytics: 2 months for event data, 14 months for user-level data.</li>
   <li>Crash reports: 90 days.</li>
-  <li>OpenAI, ElevenLabs, RevenueCat, Cloudflare, Apple, Meta and Google, beyond the items above: according to their own policies, linked in section 5.</li>
+  <li>The AI providers, RevenueCat, Cloudflare, Apple, Meta and Google, beyond the items above: according to their own policies, linked in section 5 where public.</li>
 </ul>
 <h3 id="en-s8">8. Legal bases at a glance</h3>
 <ul>
@@ -382,7 +382,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <article id="tr" lang="tr" aria-labelledby="tr-title">
   <header class="doc-head">
     <h2 id="tr-title">Gizlilik Politikası</h2>
-    <p class="dates">Yürürlük tarihi: 19 Ekim 2026 · Son güncelleme: 19 Kasım 2026</p>
+    <p class="dates">Yürürlük tarihi: 19 Ekim 2026 · Son güncelleme: 28 Kasım 2026</p>
   </header>
   <nav class="toc" aria-label="İçindekiler">
     <p class="toc-title">İçindekiler</p>
@@ -413,7 +413,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <ul>
   <li>Verbi&#x27;de kullanıcı hesabı yoktur. Adınızı, e-posta adresinizi ya da telefon numaranızı istemeyiz.</li>
   <li>Kayıtlarınız, transkriptleriniz, özetleriniz, sohbetleriniz, çevirileriniz ve çalışma paketleriniz cihazınızda saklanır. Verbi&#x27;de bulut eşitleme yoktur; bunların kopyalarını sunucularımızda tutmayız.</li>
-  <li>Konuşmayı metne çevirmek için Verbi sesinizi, çoğunlukla kendi sunucumuz üzerinden, konuşma tanıma sağlayıcılarına (ElevenLabs ve OpenAI) gönderir. Özet, sohbet, çeviri, başlık önerileri ve çalışma paketi (bilgi kartları ve quiz) için transkript metni OpenAI&#x27;ye gönderilir.</li>
+  <li>Konuşmayı metne çevirmek için Verbi sesinizi, çoğunlukla kendi sunucumuz üzerinden, üçüncü taraf yapay zekâ konuşma tanıma sağlayıcılarına gönderir. Özet, sohbet, çeviri, başlık önerileri ve çalışma paketi (bilgi kartları ve quiz) için transkript metni üçüncü taraf bir yapay zekâ dil modeli sağlayıcısına gönderilir.</li>
   <li>iPhone ve iPad uygulaması, herhangi bir sesi ya da transkripti bu yapay zekâ sağlayıcılarına göndermeden önce neyin kime gönderileceğini söyler ve izninizi ister. İzninizi istediğiniz zaman Ayarlar &gt; Gizlilik &gt; Yapay zekâ ile işleme&#x27;den geri alabilirsiniz; bundan sonra onlara hiçbir şey gönderilmez.</li>
   <li>Kullanım analizi ve çökme raporları için Google Firebase&#x27;i, abonelikler için RevenueCat&#x27;i kullanırız. iPhone ve iPad uygulaması ayrıca uygulama olaylarını Meta&#x27;ya gönderen Meta Facebook SDK&#x27;sını içerir.</li>
   <li>Pro ve MAX planlar her dönem için belirli sayıda transkripsiyon saati içerir. Bunları saymak için sunucumuz, anonim uygulama kullanıcı kimliğinizle bir kullanım sayacı ve varsa ek saat bakiyesi tutar: kullanılan ses saniyesi ve kalan saat; ses ya da metin asla (3.5).</li>
@@ -425,12 +425,12 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <p><strong>Veri:</strong> Verbi&#x27;de kaydettiğiniz ses; Verbi&#x27;ye aktardığınız ya da paylaştığınız ses ve video dosyaları; yapıştırdığınız YouTube bağlantılarından alınan ses (bkz. 3.3); transkripsiyon diliniz, konuşmacı ayrımı ayarınız ve özel sözlüğünüz.</p>
 <p><strong>Nasıl işlenir:</strong></p>
 <ul>
-  <li>Bir kayıt transkribe edilirken Verbi ses dosyasını şifreli bir bağlantıyla sunucumuza (Google Cloud Run, ABD) yükler. Sunucumuz dosyayı konuşma tanıma için ElevenLabs&#x27;e iletir. ElevenLabs&#x27;e ulaşılamazsa ya da işlem başarısız olursa ses bunun yerine OpenAI&#x27;ye gönderilir. Uzun kayıtlar parçalar halinde gönderilebilir.</li>
+  <li>Bir kayıt transkribe edilirken Verbi ses dosyasını şifreli bir bağlantıyla sunucumuza (Google Cloud Run, ABD) yükler. Sunucumuz dosyayı konuşma tanıma için üçüncü taraf bir yapay zekâ konuşma tanıma sağlayıcısına (ABD) iletir. Bu sağlayıcıya ulaşılamazsa ya da işlem başarısız olursa ses bunun yerine ikinci bir yapay zekâ sağlayıcısına gönderilir. Uzun kayıtlar parçalar halinde gönderilebilir.</li>
   <li>Konuşmacı ayrımı açıksa, aynı kayıttaki en fazla dört sesten birkaç saniyelik kısa klipler sonraki parçalarla birlikte gönderilir. Böylece her konuşmacı transkript boyunca aynı etiketle görünür.</li>
-  <li>Verbi Pro kullanan iPhone ve iPad&#x27;de ve Android&#x27;de canlı transkripsiyon: mikrofon sesiniz gerçek zamanlı olarak cihazınızdan doğrudan OpenAI&#x27;ye aktarılır.</li>
+  <li>Verbi Pro kullanan iPhone ve iPad&#x27;de ve Android&#x27;de canlı transkripsiyon: mikrofon sesiniz gerçek zamanlı olarak cihazınızdan doğrudan üçüncü taraf bir yapay zekâ konuşma tanıma sağlayıcısına (ABD) aktarılır.</li>
   <li>Ücretsiz plandaki iPhone ve iPad&#x27;de canlı transkripsiyon Apple&#x27;ın Konuşma Tanıma hizmetini kullanır. Cihazınıza ve dile göre Apple bu sesi cihazınızda ya da kendi sunucularında işleyebilir.</li>
   <li>Android&#x27;deki tanıtım demosu telefonunuzun yerleşik konuşma tanıma hizmetini (genellikle Google&#x27;ınkini) kullanır; bu hizmet sesi kendi sunucularında işleyebilir.</li>
-  <li>Bazı durumlarda, örneğin sunucumuz bir isteği doğrulayamadığında, uygulama isteği sunucumuz yerine doğrudan cihazınızdan OpenAI&#x27;ye gönderebilir.</li>
+  <li>Bazı durumlarda, örneğin sunucumuz bir isteği doğrulayamadığında, uygulama isteği sunucumuz yerine doğrudan cihazınızdan bu yapay zekâ sağlayıcılarından birine gönderebilir.</li>
   <li>Sunucumuz sesinizi saklamaz. Yüklenen dosyayı yalnız istek işlenirken bellekte tutar ve içeriğini günlüğe yazmaz.</li>
   <li>Pro ve MAX planlarda ve ücretsiz plandaki ek saatler için sunucumuz, saatlerin sayılabilmesi için transkripsiyon amacıyla aldığı sesin süresini ölçer (3.5). Yalnız süre tutulur, ses tutulmaz.</li>
 </ul>
@@ -438,7 +438,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <p><strong>Hukuki sebep:</strong> sizinle kurulan sözleşmenin ifası (KVKK m.5/2-c; GDPR m.6/1-b).</p>
 <h4 id="tr-s3-2">3.2 Transkriptler ve yapay zekâ özellikleri</h4>
 <p><strong>Veri:</strong> konuşmacı etiketleri ve konuşmacılara verdiğiniz isimler dahil transkript metni; kaydın başlığı, tarihi ve saat dilimi; özel sözlüğünüz; transkript sohbetinde sorduğunuz sorular ve o sohbetin önceki mesajları; çevirttiğiniz metin.</p>
-<p><strong>Nasıl işlenir:</strong> çoğunlukla sunucumuz üzerinden OpenAI&#x27;ye gönderilir. Amaçlar:</p>
+<p><strong>Nasıl işlenir:</strong> çoğunlukla sunucumuz üzerinden üçüncü taraf bir yapay zekâ dil modeli sağlayıcısına gönderilir. Amaçlar:</p>
 <ul>
   <li>planınız kapsıyorsa transkripsiyondan sonra otomatik olarak ya da siz istediğinizde özet yazmak;</li>
   <li>otomatik adlandırma açıksa başlık ve etiket önermek;</li>
@@ -561,17 +561,17 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <ul>
   <li><strong>Google.</strong> Sunucularımız, YouTube&#x27;dan içe aktarma, davet kayıtları, plan saati kullanım kayıtları ve sunucu günlükleri için Google Cloud (Cloud Run, Cloud Storage, Firestore, Cloud Logging). Kullanım analizi, çökme raporları, özellik ayarları, uygulama bütünlüğü ve reklam ölçümü için Firebase (Analytics, Crashlytics, Remote Config, App Check) ve Google Ads bağlantısı. Android&#x27;de ödeme, Play Integrity, yükleme yönlendiricisi ve uygulama içi değerlendirme için Google Play ile tanıtım demosundaki sistem konuşma tanıma hizmeti. <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a>, <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Google Cloud Gizlilik Bildirimi</a>, <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase gizlilik bilgileri</a>.</li>
   <li><strong>YouTube (Google).</strong> Sunucumuz seçtiğiniz videoyu ister; YouTube cihazınızı değil, sunucumuzu görür.</li>
-  <li><strong>ElevenLabs.</strong> Konuşma tanıma. <a href="https://elevenlabs.io/privacy-policy" rel="noopener">Gizlilik politikası</a>.</li>
-  <li><strong>OpenAI.</strong> Konuşma tanıma, canlı transkripsiyon, özet, başlık, sözlük düzeltmesi, sohbet, çeviri ve çalışma paketi (bilgi kartları ve quiz). <a href="https://openai.com/policies/privacy-policy/" rel="noopener">Gizlilik politikası</a>, <a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener">API veri kontrolleri</a>.</li>
+  <li><strong>Yapay zekâ konuşma tanıma sağlayıcıları (üçüncü taraf, ABD).</strong> Transkripsiyon için konuşma tanıma; canlı transkripsiyon ve ilk sağlayıcıya ulaşılamazsa yedek yol dahil.</li>
+  <li><strong>Yapay zekâ dil modeli sağlayıcısı (üçüncü taraf, ABD).</strong> Özet, başlık, sözlük düzeltmesi, sohbet, çeviri ve çalışma paketi (bilgi kartları ve quiz).</li>
   <li><strong>RevenueCat.</strong> Abonelik yönetimi, davet ödülleri ve ek saatleri ekleyen, iade eden ya da taşıyan satın alma bildirimleri. <a href="https://www.revenuecat.com/privacy" rel="noopener">Gizlilik politikası</a>.</li>
   <li><strong>Apple</strong> (iPhone ve iPad). Ödeme, ücretsiz canlı önizleme için Konuşma Tanıma, App Attest ve DeviceCheck, Apple Search Ads ilişkilendirmesi. <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Gizlilik Politikası</a>.</li>
   <li><strong>Meta</strong> (iPhone ve iPad). Otomatik uygulama olayları (3.8). <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta Gizlilik Politikası</a>.</li>
   <li><strong>Cloudflare.</strong> Web sitemizin ziyaret istatistikleri (3.12). <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Gizlilik politikası</a>.</li>
 </ul>
-<p><strong>Yapay zekâ sağlayıcılarının sakladıkları.</strong> OpenAI&#x27;den ya da ElevenLabs&#x27;ten içeriğinizi bizim için saklamalarını istemeyiz.</p>
+<p><strong>Yapay zekâ sağlayıcılarının sakladıkları.</strong> Yapay zekâ sağlayıcılarından içeriğinizi bizim için saklamalarını istemeyiz.</p>
 <ul>
-  <li>OpenAI, API&#x27;sine gönderilen verileri modellerini eğitmek için kullanmadığını ve kötüye kullanım izleme kayıtlarını varsayılan olarak en fazla 30 gün sakladığını; dosyadan konuşma tanıma uç noktası için ise kötüye kullanım izleme amaçlı saklama olmadığını belirtmektedir (<a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener">OpenAI: API&#x27;de veri kontrolleri</a>).</li>
-  <li>ElevenLabs verileri kendi <a href="https://elevenlabs.io/privacy-policy" rel="noopener">gizlilik politikasına</a> göre saklar.</li>
+  <li>Canlı ve yedek konuşma tanımayı ve dil modeli özelliklerini yürüten yapay zekâ sağlayıcısı, API&#x27;sine gönderilen verileri modellerini eğitmek için kullanmadığını ve kötüye kullanım izleme kayıtlarını varsayılan olarak en fazla 30 gün sakladığını; dosyadan konuşma tanıma uç noktası için ise kötüye kullanım izleme amaçlı saklama olmadığını belirtmektedir.</li>
+  <li>Yapay zekâ konuşma tanıma sağlayıcısı verileri kendi gizlilik politikasına göre saklar.</li>
 </ul>
 <p><strong>Aynı düzeyde koruma.</strong> Yukarıda sayılan sağlayıcıların her biri yalnızca hizmetinin gerektirdiği verileri alır ve bizimle olan koşulları gereği bu verileri bu politikada anlatılanla aynı ya da eşdeğer düzeyde korumakla yükümlüdür.</p>
 <p>Kanunun gerektirdiği durumlarda, örneğin bir mahkemeye ya da kamu kurumuna, veri açıklayabiliriz.</p>
@@ -579,8 +579,8 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
 <p>Sunucularımız ve sağlayıcılarımızın çoğu Türkiye&#x27;nin, AEA&#x27;nın ve Birleşik Krallık&#x27;ın dışındadır. Bu nedenle Verbi&#x27;yi kullandığınızda verileriniz bu sağlayıcılara, yurt dışına aktarılır:</p>
 <ul>
   <li>Google: ABD (sunucularımız ve depolama alanımız Google Cloud&#x27;un us-central1 bölgesindedir); Firebase verileri Google&#x27;ın tesisi bulunan her yerde işleyebilir.</li>
-  <li>OpenAI: ABD.</li>
-  <li>ElevenLabs: ABD; gizlilik politikasına göre kişisel veriler saklanmak üzere ABD&#x27;ye aktarılır.</li>
+  <li>Yapay zekâ dil modeli sağlayıcısı: ABD.</li>
+  <li>Yapay zekâ konuşma tanıma sağlayıcısı: ABD; gizlilik politikasına göre kişisel veriler saklanmak üzere ABD&#x27;ye aktarılır.</li>
   <li>RevenueCat: ABD.</li>
   <li>Apple ve Meta: ABD ve faaliyet gösterdikleri diğer ülkeler.</li>
   <li>Cloudflare: ABD ve küresel ağının bulunduğu ülkeler.</li>
@@ -596,7 +596,7 @@ article + article { margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(40p
   <li>Plan saati kullanım sayacı ve ek saat bakiyesi: silinmesini isteyene kadar (9. bölüm). Bir dönemin kullanım rakamı, sonraki dönem başlayınca üzerine yazılır.</li>
   <li>Google Analytics: olay verisi 2 ay, kullanıcı düzeyindeki veri 14 ay.</li>
   <li>Çökme raporları: 90 gün.</li>
-  <li>OpenAI, ElevenLabs, RevenueCat, Cloudflare, Apple, Meta ve yukarıdakiler dışında Google: 5. bölümde bağlantısı verilen kendi politikalarına göre.</li>
+  <li>Yapay zekâ sağlayıcıları, RevenueCat, Cloudflare, Apple, Meta ve yukarıdakiler dışında Google: kendi politikalarına göre; herkese açık olanların bağlantısı 5. bölümde verilmiştir.</li>
 </ul>
 <h3 id="tr-s8">8. Hukuki sebeplere genel bakış</h3>
 <ul>
